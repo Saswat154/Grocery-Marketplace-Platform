@@ -1,0 +1,12 @@
+const express = require('express');
+const { protect } = require('../middleware/authMiddleware');
+const { getNotifications, markAsRead } = require('../controllers/notificationController');
+
+const router = express.Router();
+
+router.use(protect);
+
+router.get('/', getNotifications);
+router.patch('/read-all', markAsRead);
+
+module.exports = router;
